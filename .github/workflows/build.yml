@@ -12,6 +12,8 @@ jobs:
     steps:
       - name: Descargar código
         uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Configurar MSBuild
         uses: microsoft/setup-msbuild@v2
@@ -31,6 +33,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: GTACoop-Compilado
-          path: |
-            **/bin/Release/**
-          if-no-files-found: warn
+          path: "**/bin/Release/**"
