@@ -19,13 +19,13 @@ jobs:
       - name: Configurar .NET
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: |
+            3.1.x
+            6.0.x
+            8.0.x
 
-      - name: Restaurar paquetes NuGet
-        run: nuget restore GTACoOp.sln
-
-      - name: Compilar solución
-        run: msbuild GTACoOp.sln /p:Configuration=Release /p:Platform="Any CPU"
+      - name: Restaurar y compilar solución
+        run: msbuild GTACoOp.sln /t:Restore,Build /p:Configuration=Release /p:Platform="Any CPU" /m
 
       - name: Guardar archivos compilados
         uses: actions/upload-artifact@v4
