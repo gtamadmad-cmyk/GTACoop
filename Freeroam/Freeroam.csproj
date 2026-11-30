@@ -7,6 +7,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\gtaserver.core\gtaserver.core.csproj" />
+    <ProjectReference Include="..\lidgren-network-gen3\Lidgren.Network.MultiTarget\Lidgren.Network.MultiTarget.csproj" />
   </ItemGroup>
 
   <ItemGroup>

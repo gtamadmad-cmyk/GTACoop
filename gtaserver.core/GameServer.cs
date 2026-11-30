@@ -326,7 +326,7 @@ namespace GTAServer
                 switch (msg.MessageType)
                 {
                     case NetIncomingMessageType.UnconnectedData:
-                        if (msg.IsOob)
+                        if (msg.IsOob())
                         {
                             var str = msg.ReadNullTerminatedString();
                             if (str.StartsWith("rcon")) HandleRconConnection(msg, str);
