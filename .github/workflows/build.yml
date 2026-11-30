@@ -14,7 +14,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Clonar Lidgren.Network
-        run: git clone https://github.com
+        run: gh repo clone lidgren/lidgren-network-gen3
+        env:
+          GH_TOKEN: ${{ github.token }}
 
       - name: Configurar MSBuild
         uses: microsoft/setup-msbuild@v2
