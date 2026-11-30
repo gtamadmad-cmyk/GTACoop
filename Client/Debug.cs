@@ -140,3 +140,5 @@ namespace GTACoOp
         }
     }
 }
+
+namespace Lidgren.Network { public class PacketEventArgs : System.EventArgs { public int NumBytes { get; set; } } }
