@@ -31,8 +31,10 @@ jobs:
             6.0.x
             8.0.x
 
-      - name: Restaurar paquetes NuGet (Cliente y Servidor)
-        run: nuget restore GTACoOp.sln
+      - name: Restaurar paquetes NuGet (Cliente, Servidor y Lidgren)
+        run: |
+          nuget restore GTACoOp.sln
+          dotnet restore lidgren-network-gen3/Lidgren.Network.MultiTarget/Lidgren.Network.MultiTarget.csproj
 
       - name: Compilar solución
         run: msbuild GTACoOp.sln /t:Build /p:Configuration=Release /p:Platform="Any CPU" /m
