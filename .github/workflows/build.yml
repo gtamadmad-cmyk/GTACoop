@@ -10,10 +10,11 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Descargar código
+      - name: Descargar código del fork
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
+
+      - name: Clonar Lidgren.Network
+        run: git clone https://github.com
 
       - name: Configurar MSBuild
         uses: microsoft/setup-msbuild@v2
@@ -22,7 +23,6 @@ jobs:
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: |
-            3.1.x
             6.0.x
             8.0.x
 
