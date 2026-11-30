@@ -17,8 +17,8 @@ namespace GTACoOp
             {
                 _client = value;
 
-                _client.Statistics.PacketReceived += PacketReceived;
-                _client.Statistics.PacketSent += PacketSent;
+//                 _client.Statistics.PacketReceived += PacketReceived;
+//                 _client.Statistics.PacketSent += PacketSent;
             }
         }
 
